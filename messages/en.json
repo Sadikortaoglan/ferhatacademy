@@ -459,7 +459,7 @@
   },
   "portfolio": {
     "title": "Portfolio",
-    "subtitle": "Selected work I have delivered for brands and businesses.",
+    "subtitle": "Advertising and growth projects I've built for brands and businesses: what we did, how, and what it delivered.",
     "empty": "No published work yet.",
     "featured": "Featured",
     "back": "All work",
@@ -468,6 +468,24 @@
     "year": "Year",
     "link": "Project",
     "visit": "Visit",
-    "gallery": "Gallery"
+    "gallery": "Gallery",
+    "all": "All",
+    "filterLabel": "Filter by category",
+    "viewProject": "View project",
+    "projectCount": "{count, plural, one {# project} other {# projects}}",
+    "emptyTitle": "The first projects are coming soon.",
+    "emptyText": "Meanwhile, let's talk about what could work for your brand.",
+    "bookCall": "Book a call",
+    "results": "Results",
+    "about": "About the project",
+    "ctaTitle": "Planning something similar for your brand?",
+    "ctaText": "In a short call we'll go over your goals and map out the right approach.",
+    "prev": "Previous project",
+    "next": "Next project",
+    "openImage": "Enlarge image",
+    "close": "Close",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "tags": "Tags"
   }
 }

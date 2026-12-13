@@ -13,6 +13,9 @@ export const PORTFOLIO_LIMITS = {
   tags: 12,
   gallery: 30,
   galleryAlt: 200,
+  metrics: 6,
+  metricValue: 24,
+  metricLabel: 60,
 } as const;
 
 export const PORTFOLIO_SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -63,6 +66,19 @@ export const portfolioGalleryImageSchema = z.object({
   alt: z.string().trim().max(PORTFOLIO_LIMITS.galleryAlt).default(""),
 });
 
+/** A headline result such as { value: "4.2x", labelTr: "ROAS" }. */
+export const portfolioMetricSchema = z.object({
+  value: z.string().trim().min(1, "Sonuç değeri boş olamaz").max(PORTFOLIO_LIMITS.metricValue),
+  labelTr: z.string().trim().min(1, "Sonuç açıklaması (TR) boş olamaz").max(PORTFOLIO_LIMITS.metricLabel),
+  labelEn: z
+    .string()
+    .trim()
+    .max(PORTFOLIO_LIMITS.metricLabel)
+    .optional()
+    .nullable()
+    .transform((v) => (v ? v : null)),
+});
+
 export const portfolioInputSchema = z.object({
   slug: z
     .string()
@@ -101,11 +117,13 @@ export const portfolioInputSchema = z.object({
     .default([])
     .transform((tags) => Array.from(new Set(tags.filter(Boolean)))),
   gallery: z.array(portfolioGalleryImageSchema).max(PORTFOLIO_LIMITS.gallery).default([]),
+  metrics: z.array(portfolioMetricSchema).max(PORTFOLIO_LIMITS.metrics, "En fazla 6 sonuç eklenebilir").default([]),
 });
 
 export type PortfolioInput = z.input<typeof portfolioInputSchema>;
 export type PortfolioData = z.output<typeof portfolioInputSchema>;
 export type PortfolioGalleryImage = z.output<typeof portfolioGalleryImageSchema>;
+export type PortfolioMetric = z.output<typeof portfolioMetricSchema>;
 
 /** Parses the JSON gallery column defensively — bad rows are dropped, never thrown. */
 export function parsePortfolioGallery(value: unknown): PortfolioGalleryImage[] {
@@ -114,6 +132,30 @@ export function parsePortfolioGallery(value: unknown): PortfolioGalleryImage[] {
     const parsed = portfolioGalleryImageSchema.safeParse(entry);
     return parsed.success ? [parsed.data] : [];
   });
+}
+
+/** Parses the JSON metrics column defensively — bad rows are dropped, never thrown. */
+export function parsePortfolioMetrics(value: unknown): PortfolioMetric[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const parsed = portfolioMetricSchema.safeParse(entry);
+    return parsed.success ? [parsed.data] : [];
+  });
+}
+
+/** Metric label in the requested locale, falling back to Turkish. */
+export function localizeMetricLabel(metric: PortfolioMetric, locale: string): string {
+  return (locale === "en" && metric.labelEn) || metric.labelTr;
+}
+
+/** Distinct categories in display order — used for the public filter. */
+export function collectPortfolioCategories(items: { category: string | null }[]): string[] {
+  const seen = new Set<string>();
+  for (const item of items) {
+    const c = item.category?.trim();
+    if (c && !seen.has(c)) seen.add(c);
+  }
+  return Array.from(seen);
 }
 
 // ─── Localization ─────────────────────────────────────────────────────────────

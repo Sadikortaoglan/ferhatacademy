@@ -1043,6 +1043,7 @@ model PortfolioItem {
   externalUrl   String?
   tags          String[]        @default([])
   gallery       Json            @default("[]")
+  metrics       Json            @default("[]")
   publishedAt   DateTime?
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt

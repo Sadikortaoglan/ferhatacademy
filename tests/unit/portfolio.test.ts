@@ -126,3 +126,48 @@ describe("localizePortfolioItem", () => {
     expect(localizePortfolioItem(item, "en")).toEqual({ title: "Title", summary: "Özet", content: "İçerik" });
   });
 });
+
+import { collectPortfolioCategories, localizeMetricLabel, parsePortfolioMetrics } from "@/lib/portfolio";
+
+describe("portfolio metrics", () => {
+  const base2 = { slug: "x", titleTr: "X" };
+
+  it("accepts up to 6 metrics and nulls empty EN labels", () => {
+    const out = portfolioInputSchema.parse({ ...base2, metrics: [{ value: "4.2x", labelTr: "ROAS", labelEn: "" }] });
+    expect(out.metrics).toEqual([{ value: "4.2x", labelTr: "ROAS", labelEn: null }]);
+    const seven = Array.from({ length: 7 }, () => ({ value: "1", labelTr: "a" }));
+    expect(portfolioInputSchema.safeParse({ ...base2, metrics: seven }).success).toBe(false);
+  });
+
+  it("rejects metrics without value or Turkish label", () => {
+    expect(portfolioInputSchema.safeParse({ ...base2, metrics: [{ value: "", labelTr: "a" }] }).success).toBe(false);
+    expect(portfolioInputSchema.safeParse({ ...base2, metrics: [{ value: "1", labelTr: " " }] }).success).toBe(false);
+  });
+
+  it("parses stored metrics defensively", () => {
+    expect(parsePortfolioMetrics("junk")).toEqual([]);
+    expect(parsePortfolioMetrics([{ value: "3x", labelTr: "ROAS" }, { value: "" }, 5])).toEqual([
+      { value: "3x", labelTr: "ROAS", labelEn: null },
+    ]);
+  });
+
+  it("localizes metric labels with Turkish fallback", () => {
+    expect(localizeMetricLabel({ value: "1", labelTr: "Satış", labelEn: "Sales" }, "en")).toBe("Sales");
+    expect(localizeMetricLabel({ value: "1", labelTr: "Satış", labelEn: null }, "en")).toBe("Satış");
+    expect(localizeMetricLabel({ value: "1", labelTr: "Satış", labelEn: "Sales" }, "tr")).toBe("Satış");
+  });
+});
+
+describe("collectPortfolioCategories", () => {
+  it("returns distinct, trimmed, non-empty categories in order", () => {
+    expect(
+      collectPortfolioCategories([
+        { category: "Meta Ads" },
+        { category: null },
+        { category: " Google Ads " },
+        { category: "Meta Ads" },
+        { category: "" },
+      ])
+    ).toEqual(["Meta Ads", "Google Ads"]);
+  });
+});

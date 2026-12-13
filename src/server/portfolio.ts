@@ -1,5 +1,10 @@
 import type { PortfolioItem, PrismaClient } from "@prisma/client";
-import { portfolioInputSchema, parsePortfolioGallery, type PortfolioData } from "@/lib/portfolio";
+import {
+  portfolioInputSchema,
+  parsePortfolioGallery,
+  parsePortfolioMetrics,
+  type PortfolioData,
+} from "@/lib/portfolio";
 
 // All functions take the Prisma client explicitly so they run unchanged against
 // the app DB (server actions) and the Testcontainers DB (integration tests).
@@ -15,7 +20,7 @@ export class PortfolioError extends Error {
 }
 
 function toRow(data: PortfolioData) {
-  return { ...data, gallery: data.gallery as object[] };
+  return { ...data, gallery: data.gallery as object[], metrics: data.metrics as object[] };
 }
 
 async function assertSlugFree(db: Db, slug: string, exceptId?: string) {
@@ -100,11 +105,36 @@ export async function listPublishedPortfolio(db: Db) {
     where: { status: "PUBLISHED" },
     orderBy: [{ featured: "desc" }, { position: "asc" }, { createdAt: "asc" }],
   });
-  return items.map((item) => ({ ...item, gallery: parsePortfolioGallery(item.gallery) }));
+  return items.map(hydrate);
 }
+
+function hydrate(item: PortfolioItem) {
+  return {
+    ...item,
+    gallery: parsePortfolioGallery(item.gallery),
+    metrics: parsePortfolioMetrics(item.metrics),
+  };
+}
+
+export type PublicPortfolioItem = ReturnType<typeof hydrate>;
 
 export async function getPublishedPortfolioBySlug(db: Db, slug: string) {
   const item = await db.portfolioItem.findUnique({ where: { slug } });
   if (!item || item.status !== "PUBLISHED") return null;
-  return { ...item, gallery: parsePortfolioGallery(item.gallery) };
+  return hydrate(item);
+}
+
+/** Previous/next published items around `slug`, in public list order (wraps around). */
+export async function getAdjacentPublishedPortfolio(db: Db, slug: string) {
+  const items = await db.portfolioItem.findMany({
+    where: { status: "PUBLISHED" },
+    orderBy: [{ featured: "desc" }, { position: "asc" }, { createdAt: "asc" }],
+    select: { slug: true, titleTr: true, titleEn: true, coverImageUrl: true },
+  });
+  const index = items.findIndex((i) => i.slug === slug);
+  if (index === -1 || items.length < 2) return { prev: null, next: null };
+  return {
+    prev: items[(index - 1 + items.length) % items.length],
+    next: items[(index + 1) % items.length],
+  };
 }
