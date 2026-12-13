@@ -49,6 +49,7 @@
     "courses": "Courses",
     "live": "Live Training",
     "products": "Products",
+    "portfolio": "Portfolio",
     "about": "About",
     "dashboard": "Dashboard",
     "myCourses": "My Courses",
@@ -220,6 +221,7 @@
     "edit": "Edit",
     "access": "Access",
     "aboutPage": "About Page",
+    "portfolio": "Portfolio",
     "navigation": "Navigation",
     "appearance": "Appearance",
     "settings": "Site Settings",
@@ -454,5 +456,18 @@
         "review": "Mark as Under Review"
       }
     }
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "subtitle": "Selected work I have delivered for brands and businesses.",
+    "empty": "No published work yet.",
+    "featured": "Featured",
+    "back": "All work",
+    "client": "Client",
+    "category": "Category",
+    "year": "Year",
+    "link": "Project",
+    "visit": "Visit",
+    "gallery": "Gallery"
   }
 }

@@ -21,6 +21,7 @@ import {
   Palette,
   CalendarClock,
   LayoutTemplate,
+  BriefcaseBusiness,
 } from "lucide-react";
 
 const getNavItems = (locale: string) => [
@@ -38,6 +39,7 @@ const getNavItems = (locale: string) => [
   { href: `/${locale}/admin/access`, label: "admin.access", icon: ShieldCheck, exact: false },
   { href: `/${locale}/admin/audit`, label: "admin.auditLog", icon: ScrollText, exact: false },
   { href: `/${locale}/admin/about`, label: "admin.aboutPage", icon: UserCircle, exact: false },
+  { href: `/${locale}/admin/portfolio`, label: "admin.portfolio", icon: BriefcaseBusiness, exact: false },
   { href: `/${locale}/admin/website/homepage`, label: "admin.homepage", icon: LayoutTemplate, exact: false },
   { href: `/${locale}/admin/website/navigation`, label: "admin.navigation", icon: Globe, exact: false },
   { href: `/${locale}/admin/website/appearance`, label: "admin.appearance", icon: Palette, exact: false },

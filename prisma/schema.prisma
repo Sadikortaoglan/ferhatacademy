@@ -48,6 +48,9 @@ enum AuditAction {
   USER_DEACTIVATED
   APPOINTMENT_REQUEST_CREATED
   APPOINTMENT_STATUS_UPDATED
+  PORTFOLIO_CREATED
+  PORTFOLIO_UPDATED
+  PORTFOLIO_DELETED
 }
 
 enum ProductType {
@@ -286,22 +289,22 @@ model User {
   banExpires      DateTime?
   birthDate       DateTime?
   city            String?
-  whyHere         String?   // comma-separated goals e.g. "ecommerce,meta-ads"
+  whyHere         String? // comma-separated goals e.g. "ecommerce,meta-ads"
   bio             String?
 
   sessions             Session[]
   accounts             Account[]
-  auditLogs            AuditLog[]        @relation("AuditActor")
+  auditLogs            AuditLog[]               @relation("AuditActor")
   lessonProgress       LessonProgress[]
-  entitlements         Entitlement[]     @relation("EntitlementUser")
-  entitlementsCreated  Entitlement[]     @relation("EntitlementCreatedBy")
-  assignments          Assignment[]      @relation("AssignmentUser")
-  assignmentsCreated   Assignment[]      @relation("AssignmentCreatedBy")
-  applications         Application[]     @relation("ApplicationUser")
-  applicationsReviewed Application[]     @relation("ApplicationReviewedBy")
-  adminNotifications   AdminNotification[] @relation("AdminNotifications")
+  entitlements         Entitlement[]            @relation("EntitlementUser")
+  entitlementsCreated  Entitlement[]            @relation("EntitlementCreatedBy")
+  assignments          Assignment[]             @relation("AssignmentUser")
+  assignmentsCreated   Assignment[]             @relation("AssignmentCreatedBy")
+  applications         Application[]            @relation("ApplicationUser")
+  applicationsReviewed Application[]            @relation("ApplicationReviewedBy")
+  adminNotifications   AdminNotification[]      @relation("AdminNotifications")
   orders               Order[]
-  paymentsApproved     Payment[]         @relation("PaymentApprovedBy")
+  paymentsApproved     Payment[]                @relation("PaymentApprovedBy")
   pageOverridesUpdated PageAppearanceOverride[] @relation("PageOverrideUpdatedBy")
 
   @@map("users")
@@ -379,9 +382,9 @@ model AuditLog {
 }
 
 model Course {
-  id            String       @id @default(cuid())
-  slug          String       @unique
-  status        CourseStatus @default(DRAFT)
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  status          CourseStatus @default(DRAFT)
   coverImageUrl   String?
   applicationMode String       @default("NO_APPLICATION")
   createdAt       DateTime     @default(now())
@@ -545,25 +548,25 @@ model AssignmentItem {
 }
 
 model Product {
-  id             String        @id @default(cuid())
-  slug           String        @unique
-  type           ProductType
-  status         ProductStatus @default(DRAFT)
-  purchaseMode      PurchaseMode      @default(DIRECT_PURCHASE)
-  pricePresentation PricePresentation @default(FIXED)
-  ctaFlow           CtaFlow           @default(DIRECT_PURCHASE)
+  id                  String            @id @default(cuid())
+  slug                String            @unique
+  type                ProductType
+  status              ProductStatus     @default(DRAFT)
+  purchaseMode        PurchaseMode      @default(DIRECT_PURCHASE)
+  pricePresentation   PricePresentation @default(FIXED)
+  ctaFlow             CtaFlow           @default(DIRECT_PURCHASE)
   primaryCtaLabelTr   String?
   primaryCtaLabelEn   String?
   secondaryCtaLabelTr String?
   secondaryCtaLabelEn String?
-  coverImageUrl  String?
-  price          Int           @default(0)
-  compareAtPrice Int?
-  currency       String        @default("TRY")
-  linkedCourseId String?
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
-  publishedAt    DateTime?
+  coverImageUrl       String?
+  price               Int               @default(0)
+  compareAtPrice      Int?
+  currency            String            @default("TRY")
+  linkedCourseId      String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  publishedAt         DateTime?
 
   formTemplateId String?
   pageProfileId  String?
@@ -573,10 +576,10 @@ model Product {
   grants       ProductGrant[]
   applications Application[]
   orderItems   OrderItem[]
-  linkedCourse  Course?                  @relation(fields: [linkedCourseId], references: [id])
-  formTemplate  ApplicationFormTemplate? @relation("ProductFormTemplate", fields: [formTemplateId], references: [id])
-  pageProfile   ApplicationPageProfile?  @relation("ProductPageProfile", fields: [pageProfileId], references: [id])
-  appointments  AppointmentRequest[]     @relation("ProductAppointments")
+  linkedCourse Course?                  @relation(fields: [linkedCourseId], references: [id])
+  formTemplate ApplicationFormTemplate? @relation("ProductFormTemplate", fields: [formTemplateId], references: [id])
+  pageProfile  ApplicationPageProfile?  @relation("ProductPageProfile", fields: [pageProfileId], references: [id])
+  appointments AppointmentRequest[]     @relation("ProductAppointments")
 
   @@map("products")
 }
@@ -616,11 +619,11 @@ model ProductInclusion {
 }
 
 model ProductGrant {
-  id        String           @id @default(cuid())
-  productId String
-  grantType ProductGrantType
+  id         String           @id @default(cuid())
+  productId  String
+  grantType  ProductGrantType
   resourceId String?
-  createdAt DateTime         @default(now())
+  createdAt  DateTime         @default(now())
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
@@ -628,35 +631,35 @@ model ProductGrant {
 }
 
 model Application {
-  id                String            @id @default(cuid())
-  userId            String
-  productId         String
-  status            ApplicationStatus @default(SUBMITTED)
-  phone             String?
-  currentExperience String?
-  currentSituation  String?
-  goal              String?
-  mainChallenge     String?
-  whyInterested     String?
-  preferredLanguage String?
-  optionalNote      String?
-  internalAdminNote String?
-  reviewedAt        DateTime?
-  reviewedById      String?
-  templateId        String?
+  id                      String            @id @default(cuid())
+  userId                  String
+  productId               String
+  status                  ApplicationStatus @default(SUBMITTED)
+  phone                   String?
+  currentExperience       String?
+  currentSituation        String?
+  goal                    String?
+  mainChallenge           String?
+  whyInterested           String?
+  preferredLanguage       String?
+  optionalNote            String?
+  internalAdminNote       String?
+  reviewedAt              DateTime?
+  reviewedById            String?
+  templateId              String?
   // UTM attribution
-  utmSource         String?
-  utmMedium         String?
-  utmCampaign       String?
-  utmContent        String?
-  utmTerm           String?
-  landingPath       String?
-  referrer          String?
+  utmSource               String?
+  utmMedium               String?
+  utmCampaign             String?
+  utmContent              String?
+  utmTerm                 String?
+  landingPath             String?
+  referrer                String?
   // Email idempotency
   confirmationEmailSentAt DateTime?
   adminNotifiedAt         DateTime?
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
 
   user          User                     @relation("ApplicationUser", fields: [userId], references: [id], onDelete: Cascade)
   product       Product                  @relation(fields: [productId], references: [id])
@@ -709,32 +712,32 @@ model ApplicationFormStep {
 }
 
 model ApplicationQuestion {
-  id              String            @id @default(cuid())
-  templateId      String
-  stepId          String?
-  key             String
-  type            QuestionType
-  section         QuestionSection   @default(ADDITIONAL_INFO)
-  labelTr         String
-  labelEn         String
-  helperTr        String?
-  helperEn        String?
-  placeholderTr   String?
-  placeholderEn   String?
-  required        Boolean           @default(false)
-  active          Boolean           @default(true)
-  position        Int               @default(0)
+  id               String            @id @default(cuid())
+  templateId       String
+  stepId           String?
+  key              String
+  type             QuestionType
+  section          QuestionSection   @default(ADDITIONAL_INFO)
+  labelTr          String
+  labelEn          String
+  helperTr         String?
+  helperEn         String?
+  placeholderTr    String?
+  placeholderEn    String?
+  required         Boolean           @default(false)
+  active           Boolean           @default(true)
+  position         Int               @default(0)
   // Display & UX
-  presentation    PresentationStyle @default(STANDARD)
-  autoAdvance     Boolean           @default(false)
-  highlightInAdmin Boolean          @default(false)
+  presentation     PresentationStyle @default(STANDARD)
+  autoAdvance      Boolean           @default(false)
+  highlightInAdmin Boolean           @default(false)
   // Conditional visibility — JSON rule, null = always visible
-  conditionJson   Json?
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
+  conditionJson    Json?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
 
-  template ApplicationFormTemplate      @relation(fields: [templateId], references: [id], onDelete: Cascade)
-  step     ApplicationFormStep?         @relation(fields: [stepId], references: [id], onDelete: SetNull)
+  template ApplicationFormTemplate     @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  step     ApplicationFormStep?        @relation(fields: [stepId], references: [id], onDelete: SetNull)
   options  ApplicationQuestionOption[]
 
   @@unique([templateId, key])
@@ -989,29 +992,61 @@ model HomepageConfig {
 }
 
 model AppointmentRequest {
-  id                  String            @id @default(cuid())
-  fullName            String
-  email               String
-  phone               String?
-  locale              String            @default("tr")
-  typeId              String
-  preferredDate       DateTime?
-  preferredTimeRange  String?
-  note                String?
-  status              AppointmentStatus @default(PENDING)
-  sourcePage          String?
-  utmSource           String?
-  utmMedium           String?
-  utmCampaign         String?
-  utmContent          String?
-  utmTerm             String?
-  adminNote           String?
-  productId           String?
-  createdAt           DateTime          @default(now())
-  updatedAt           DateTime          @updatedAt
+  id                 String            @id @default(cuid())
+  fullName           String
+  email              String
+  phone              String?
+  locale             String            @default("tr")
+  typeId             String
+  preferredDate      DateTime?
+  preferredTimeRange String?
+  note               String?
+  status             AppointmentStatus @default(PENDING)
+  sourcePage         String?
+  utmSource          String?
+  utmMedium          String?
+  utmCampaign        String?
+  utmContent         String?
+  utmTerm            String?
+  adminNote          String?
+  productId          String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
 
   type    AppointmentType @relation(fields: [typeId], references: [id])
   product Product?        @relation("ProductAppointments", fields: [productId], references: [id], onDelete: SetNull)
 
   @@map("appointment_requests")
+}
+
+enum PortfolioStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model PortfolioItem {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  status        PortfolioStatus @default(DRAFT)
+  featured      Boolean         @default(false)
+  position      Int             @default(0)
+  titleTr       String
+  titleEn       String?
+  summaryTr     String?
+  summaryEn     String?
+  contentTr     String?         @db.Text
+  contentEn     String?         @db.Text
+  clientName    String?
+  category      String?
+  year          Int?
+  coverImageUrl String?
+  externalUrl   String?
+  tags          String[]        @default([])
+  gallery       Json            @default("[]")
+  publishedAt   DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([status, position])
+  @@map("portfolio_items")
 }
