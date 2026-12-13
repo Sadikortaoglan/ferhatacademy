@@ -19,6 +19,9 @@ async function createItem(page: Page, title: string, status: "DRAFT" | "PUBLISHE
   await page.getByLabel("Kısa Özet (TR)").fill(`${title} özeti`);
   await page.getByLabel("Kategori").fill("E2E");
   await page.getByLabel("Durum").selectOption(status);
+  await page.getByRole("button", { name: "Sonuç Ekle" }).click();
+  await page.getByLabel("Değer").fill("4.2x");
+  await page.getByLabel("Açıklama (TR)").fill("E2E ROAS");
   await page.getByRole("button", { name: "Çalışmayı Oluştur" }).click();
   // Wait for the redirect from /new to the created item's edit page.
   await page.waitForURL((url) => /\/admin\/portfolio\/(?!new$)[^/]+$/.test(url.pathname), { timeout: 10000 });
@@ -44,6 +47,10 @@ test.describe("Portfolio management", () => {
     await card.click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     await expect(page.getByText(`${title} özeti`)).toBeVisible();
+
+    // Results entered in admin are shown in the results band.
+    await expect(page.getByText("4.2x").first()).toBeVisible();
+    await expect(page.getByText("E2E ROAS").first()).toBeVisible();
 
     await deleteItem(page, title);
     await page.goto("/tr/portfolio");

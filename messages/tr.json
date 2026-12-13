@@ -459,7 +459,7 @@
   },
   "portfolio": {
     "title": "Portfolyo",
-    "subtitle": "Markalar ve işletmeler için hayata geçirdiğim çalışmalardan seçkiler.",
+    "subtitle": "Markalar ve işletmeler için kurduğum reklam ve büyüme projeleri: ne yaptık, nasıl yaptık, ne sonuç aldık.",
     "empty": "Henüz yayınlanmış bir çalışma yok.",
     "featured": "Öne Çıkan",
     "back": "Tüm çalışmalar",
@@ -468,6 +468,24 @@
     "year": "Yıl",
     "link": "Proje",
     "visit": "Ziyaret et",
-    "gallery": "Galeri"
+    "gallery": "Galeri",
+    "all": "Tümü",
+    "filterLabel": "Kategoriye göre filtrele",
+    "viewProject": "Projeyi incele",
+    "projectCount": "{count, plural, one {# proje} other {# proje}}",
+    "emptyTitle": "İlk projeler çok yakında burada.",
+    "emptyText": "Bu arada kendi markan için neler yapılabileceğini konuşalım.",
+    "bookCall": "Randevu al",
+    "results": "Sonuçlar",
+    "about": "Proje hakkında",
+    "ctaTitle": "Markan için benzer bir proje mi düşünüyorsun?",
+    "ctaText": "Kısa bir görüşmede hedeflerini konuşalım, sana uygun yol haritasını çıkaralım.",
+    "prev": "Önceki proje",
+    "next": "Sonraki proje",
+    "openImage": "Görseli büyüt",
+    "close": "Kapat",
+    "prevImage": "Önceki görsel",
+    "nextImage": "Sonraki görsel",
+    "tags": "Etiketler"
   }
 }

@@ -157,3 +157,9 @@
 [data-theme="editorial"] .card-themed:hover {
   border-color: #c8351f;
 }
+
+/* Portfolio — single fade used when filters change and the gallery viewer opens */
+@keyframes pf-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

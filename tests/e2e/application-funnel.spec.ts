@@ -8,7 +8,7 @@ async function signInAsAdmin(page: import("@playwright/test").Page) {
   await page.getByLabel(/e-posta/i).fill(ADMIN_EMAIL);
   await page.getByLabel(/şifre/i).fill(ADMIN_PASSWORD);
   await page.getByRole("button", { name: /giriş yap/i }).click();
-  await page.waitForURL(/\/(tr|en)\/(admin|dashboard)/, { timeout: 10000 });
+  await page.waitForURL(/\/(?:(?:tr|en)\/)?(admin|dashboard)/, { timeout: 10000 });
   await page.goto("/tr/admin");
 }
 

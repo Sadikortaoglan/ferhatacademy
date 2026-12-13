@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/server/auth";
 import { prisma } from "@/lib/prisma";
-import { parsePortfolioGallery } from "@/lib/portfolio";
+import { parsePortfolioGallery, parsePortfolioMetrics } from "@/lib/portfolio";
 import { ActionLink } from "@/components/shared/admin-actions";
 import { PortfolioForm } from "@/features/admin/components/portfolio-form";
 
@@ -41,6 +41,7 @@ export default async function EditPortfolioItemPage({
           externalUrl: item.externalUrl ?? "",
           tags: item.tags.join(", "),
           gallery: parsePortfolioGallery(item.gallery),
+          metrics: parsePortfolioMetrics(item.metrics).map((m) => ({ ...m, labelEn: m.labelEn ?? "" })),
         }}
       />
     </div>

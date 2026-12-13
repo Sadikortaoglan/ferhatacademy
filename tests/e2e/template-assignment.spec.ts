@@ -10,7 +10,7 @@ async function signInAsAdmin(page: import("@playwright/test").Page) {
   await page.getByLabel(/e-posta/i).fill(ADMIN_EMAIL);
   await page.getByLabel(/şifre/i).fill(ADMIN_PASSWORD);
   await page.getByRole("button", { name: /giriş yap/i }).click();
-  await page.waitForURL(/\/(tr|en)\/(admin|dashboard)/, { timeout: 10000 });
+  await page.waitForURL(/\/(?:(?:tr|en)\/)?(admin|dashboard)/, { timeout: 10000 });
 }
 
 // ─── Template List ────────────────────────────────────────────────────────────
@@ -128,7 +128,7 @@ test.describe("Public — Apply Page: Premium Layout", () => {
     await page.getByLabel(/e-posta/i).fill(USER_EMAIL);
     await page.getByLabel(/şifre/i).fill(USER_PASSWORD);
     await page.getByRole("button", { name: /giriş yap/i }).click();
-    await page.waitForURL(/\/tr\/dashboard/, { timeout: 10000 });
+    await page.waitForURL(/\/(?:tr\/)?dashboard/, { timeout: 10000 });
 
     // Navigate to a product apply page
     await page.goto("/tr/products/mentorship/apply");
@@ -146,7 +146,7 @@ test.describe("Public — Apply Page: Premium Layout", () => {
     await adminPage.getByLabel(/e-posta/i).fill(ADMIN_EMAIL);
     await adminPage.getByLabel(/şifre/i).fill(ADMIN_PASSWORD);
     await adminPage.getByRole("button", { name: /giriş yap/i }).click();
-    await adminPage.waitForURL(/\/tr\/admin/, { timeout: 10000 });
+    await adminPage.waitForURL(/\/(?:tr\/)?admin/, { timeout: 10000 });
     await adminPage.goto("/tr/admin/products");
     // Get href from first product edit link to extract productId
     const editHref = await adminPage.locator("a:has-text('Düzenle')").first().getAttribute("href");
@@ -161,7 +161,7 @@ test.describe("Public — Apply Page: Premium Layout", () => {
     await page.getByLabel(/e-posta/i).fill(USER_EMAIL);
     await page.getByLabel(/şifre/i).fill(USER_PASSWORD);
     await page.getByRole("button", { name: /giriş yap/i }).click();
-    await page.waitForURL(/\/tr\/dashboard/, { timeout: 10000 });
+    await page.waitForURL(/\/(?:tr\/)?dashboard/, { timeout: 10000 });
 
     // The breadcrumb test: try mentorship slug (seeded), or skip
     const response = await page.goto("/tr/products/mentorship/apply");
@@ -176,7 +176,7 @@ test.describe("Public — Apply Page: Premium Layout", () => {
 
   test("unauthenticated user redirected to login with returnTo", async ({ page }) => {
     await page.goto("/tr/products/mentorship/apply");
-    await expect(page).toHaveURL(/\/tr\/login/, { timeout: 5000 });
+    await expect(page).toHaveURL(/\/(?:tr\/)?login/, { timeout: 5000 });
     await expect(page.url()).toContain("returnTo");
   });
 });

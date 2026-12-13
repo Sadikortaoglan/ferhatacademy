@@ -5,6 +5,7 @@ import {
   PortfolioError,
   createPortfolioItem,
   deletePortfolioItem,
+  getAdjacentPublishedPortfolio,
   getPublishedPortfolioBySlug,
   listAdminPortfolio,
   listPublishedPortfolio,
@@ -141,5 +142,42 @@ describe("Portfolio — reorder & delete", () => {
     const item = await createPortfolioItem(db, input());
     await deletePortfolioItem(db, item.id);
     expect(await testPrisma.portfolioItem.findUnique({ where: { id: item.id } })).toBeNull();
+  });
+});
+
+describe("Portfolio — metrics & neighbours", () => {
+  it("stores metrics and returns them parsed on the public read", async () => {
+    await createPortfolioItem(db, input({
+      slug: "sonuclu",
+      status: "PUBLISHED",
+      metrics: [{ value: "4.2x", labelTr: "ROAS", labelEn: "ROAS" }, { value: "+%180", labelTr: "Satış" }],
+    }));
+    const item = await getPublishedPortfolioBySlug(db, "sonuclu");
+    expect(item?.metrics).toEqual([
+      { value: "4.2x", labelTr: "ROAS", labelEn: "ROAS" },
+      { value: "+%180", labelTr: "Satış", labelEn: null },
+    ]);
+  });
+
+  it("returns wrapping prev/next among published items only", async () => {
+    await createPortfolioItem(db, input({ slug: "a", status: "PUBLISHED" }));
+    await createPortfolioItem(db, input({ slug: "gizli-taslak" }));
+    await createPortfolioItem(db, input({ slug: "b", status: "PUBLISHED" }));
+    await createPortfolioItem(db, input({ slug: "c", status: "PUBLISHED" }));
+
+    const mid = await getAdjacentPublishedPortfolio(db, "b");
+    expect(mid.prev?.slug).toBe("a");
+    expect(mid.next?.slug).toBe("c");
+
+    const first = await getAdjacentPublishedPortfolio(db, "a");
+    expect(first.prev?.slug).toBe("c");
+    expect(first.next?.slug).toBe("b");
+
+    expect(await getAdjacentPublishedPortfolio(db, "gizli-taslak")).toEqual({ prev: null, next: null });
+  });
+
+  it("has no neighbours when only one item is published", async () => {
+    await createPortfolioItem(db, input({ slug: "tek", status: "PUBLISHED" }));
+    expect(await getAdjacentPublishedPortfolio(db, "tek")).toEqual({ prev: null, next: null });
   });
 });

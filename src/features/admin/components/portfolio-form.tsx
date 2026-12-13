@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Upload, X, ExternalLink } from "lucide-react";
+import { Loader2, Upload, X, ExternalLink, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,6 +26,13 @@ export interface PortfolioFormValues {
   externalUrl: string;
   tags: string;
   gallery: PortfolioGalleryImage[];
+  metrics: PortfolioFormMetric[];
+}
+
+export interface PortfolioFormMetric {
+  value: string;
+  labelTr: string;
+  labelEn: string;
 }
 
 export const EMPTY_PORTFOLIO_FORM: PortfolioFormValues = {
@@ -45,6 +52,7 @@ export const EMPTY_PORTFOLIO_FORM: PortfolioFormValues = {
   externalUrl: "",
   tags: "",
   gallery: [],
+  metrics: [],
 };
 
 const textareaClass =
@@ -150,6 +158,9 @@ export function PortfolioForm({ locale, itemId, initial = EMPTY_PORTFOLIO_FORM }
     [next[index], next[target]] = [next[target], next[index]];
     set("gallery", next);
   };
+
+  const updateMetric = (index: number, patch: Partial<PortfolioFormMetric>) =>
+    set("metrics", values.metrics.map((m, i) => (i === index ? { ...m, ...patch } : m)));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -272,6 +283,45 @@ export function PortfolioForm({ locale, itemId, initial = EMPTY_PORTFOLIO_FORM }
           <Label htmlFor="pf-external">Proje Linki</Label>
           <Input id="pf-external" type="url" value={values.externalUrl} onChange={(e) => set("externalUrl", e.target.value)} placeholder="https://..." />
         </div>
+      </Section>
+
+      <Section
+        title="Sonuçlar"
+        description="Projenin öne çıkan rakamları. Sitede büyük puntoyla gösterilir; ilk sonuç kartın üzerinde de görünür."
+      >
+        {values.metrics.length === 0 && (
+          <p className="text-sm text-muted-foreground">Henüz sonuç eklenmedi. Örnek: 4.2x · ROAS, +%180 · Online satış.</p>
+        )}
+        <div className="space-y-3">
+          {values.metrics.map((m, i) => (
+            <div key={i} className="grid grid-cols-1 sm:grid-cols-[8rem_1fr_1fr_auto] gap-2 items-end" data-testid="portfolio-metric-row">
+              <div className="space-y-1">
+                <Label htmlFor={`pf-metric-value-${i}`} className="text-xs">Değer</Label>
+                <Input id={`pf-metric-value-${i}`} value={m.value} onChange={(e) => updateMetric(i, { value: e.target.value })} maxLength={PORTFOLIO_LIMITS.metricValue} placeholder="4.2x" />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor={`pf-metric-tr-${i}`} className="text-xs">Açıklama (TR)</Label>
+                <Input id={`pf-metric-tr-${i}`} value={m.labelTr} onChange={(e) => updateMetric(i, { labelTr: e.target.value })} maxLength={PORTFOLIO_LIMITS.metricLabel} placeholder="Reklam harcama getirisi" />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor={`pf-metric-en-${i}`} className="text-xs">Açıklama (EN)</Label>
+                <Input id={`pf-metric-en-${i}`} value={m.labelEn} onChange={(e) => updateMetric(i, { labelEn: e.target.value })} maxLength={PORTFOLIO_LIMITS.metricLabel} placeholder="Return on ad spend" />
+              </div>
+              <Button type="button" variant="outline" size="icon" onClick={() => set("metrics", values.metrics.filter((_, j) => j !== i))} aria-label={`${i + 1}. sonucu kaldır`}>
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={values.metrics.length >= PORTFOLIO_LIMITS.metrics}
+          onClick={() => set("metrics", [...values.metrics, { value: "", labelTr: "", labelEn: "" }])}
+        >
+          <Plus className="h-4 w-4 mr-1.5" /> Sonuç Ekle
+        </Button>
       </Section>
 
       <Section title="İçerik" description="Kısa özet listede, detaylı anlatım çalışma sayfasında görünür. Paragrafları boş satırla ayır.">
