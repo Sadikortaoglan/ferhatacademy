@@ -36,6 +36,7 @@ afterEach(async () => {
     () => testPrisma.course.deleteMany(),
     () => testPrisma.pageAppearanceOverride.deleteMany(),
     () => testPrisma.navItem.deleteMany(),
+    () => testPrisma.portfolioItem.deleteMany(),
     () => testPrisma.session.deleteMany(),
     () => testPrisma.account.deleteMany(),
     () => testPrisma.user.deleteMany(),

@@ -49,6 +49,7 @@
     "courses": "Eğitimler",
     "live": "Canlı Eğitimler",
     "products": "Ürünler",
+    "portfolio": "Portfolyo",
     "about": "Hakkında",
     "dashboard": "Panel",
     "myCourses": "Eğitimlerim",
@@ -220,6 +221,7 @@
     "edit": "Düzenle",
     "access": "Erişim",
     "aboutPage": "Hakkımda Sayfası",
+    "portfolio": "Portfolyo",
     "navigation": "Navigasyon",
     "appearance": "Görünüm",
     "settings": "Site Ayarları",
@@ -454,5 +456,18 @@
         "review": "İnceleye Al"
       }
     }
+  },
+  "portfolio": {
+    "title": "Portfolyo",
+    "subtitle": "Markalar ve işletmeler için hayata geçirdiğim çalışmalardan seçkiler.",
+    "empty": "Henüz yayınlanmış bir çalışma yok.",
+    "featured": "Öne Çıkan",
+    "back": "Tüm çalışmalar",
+    "client": "Müşteri",
+    "category": "Kategori",
+    "year": "Yıl",
+    "link": "Proje",
+    "visit": "Ziyaret et",
+    "gallery": "Galeri"
   }
 }

@@ -23,6 +23,7 @@ export function PublicHeader({ locale, user }: PublicHeaderProps) {
     { href: `/${locale}/courses`, label: t("courses") },
     { href: `/${locale}/live`, label: t("live") },
     { href: `/${locale}/products`, label: t("products") },
+    { href: `/${locale}/portfolio`, label: t("portfolio") },
     { href: `/${locale}/about`, label: t("about") },
   ];
 

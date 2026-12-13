@@ -86,6 +86,11 @@ export async function PublicFooter({ locale }: PublicFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${locale}/portfolio`} className="hover:text-foreground transition-colors">
+                  {tNav("portfolio")}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${locale}/about`} className="hover:text-foreground transition-colors">
                   {tNav("about")}
                 </Link>
