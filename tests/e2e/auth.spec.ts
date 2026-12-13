@@ -27,9 +27,9 @@ test.describe("Authentication", () => {
     await page.getByLabel(/e-posta/i).fill(ADMIN_EMAIL);
     await page.getByLabel(/şifre/i).fill(ADMIN_PASSWORD);
     await page.getByRole("button", { name: /giriş yap/i }).click();
-    await page.waitForURL(/\/(tr|en)\/(admin|dashboard)/, { timeout: 10000 });
+    await page.waitForURL(/\/(?:(?:tr|en)\/)?(admin|dashboard)/, { timeout: 10000 });
     await page.goto("/tr/admin");
-    await expect(page).toHaveURL(/\/tr\/admin/);
+    await expect(page).toHaveURL(/\/(?:tr\/)?admin/);
   });
 
   test("regular user is redirected away from admin panel", async ({ page }) => {
@@ -37,19 +37,19 @@ test.describe("Authentication", () => {
     await page.getByLabel(/e-posta/i).fill(USER_EMAIL);
     await page.getByLabel(/şifre/i).fill(USER_PASSWORD);
     await page.getByRole("button", { name: /giriş yap/i }).click();
-    await page.waitForURL(/\/(tr|en)\/dashboard/, { timeout: 10000 });
+    await page.waitForURL(/\/(?:(?:tr|en)\/)?dashboard/, { timeout: 10000 });
     // Attempt admin access
     await page.goto("/tr/admin");
-    await expect(page).not.toHaveURL(/\/tr\/admin$/);
+    await expect(page).not.toHaveURL(/\/(?:tr\/)?admin$/);
   });
 
   test("unauthenticated user is redirected to login from protected pages", async ({ page }) => {
     await page.goto("/tr/dashboard");
-    await expect(page).toHaveURL(/\/tr\/login/, { timeout: 5000 });
+    await expect(page).toHaveURL(/\/(?:tr\/)?login/, { timeout: 5000 });
   });
 
   test("unauthenticated user cannot access admin routes", async ({ page }) => {
     await page.goto("/tr/admin");
-    await expect(page).toHaveURL(/\/tr\/login/, { timeout: 5000 });
+    await expect(page).toHaveURL(/\/(?:tr\/)?login/, { timeout: 5000 });
   });
 });

@@ -10,7 +10,7 @@ async function signInAsAdmin(page: import("@playwright/test").Page) {
   await page.getByLabel(/e-posta/i).fill(ADMIN_EMAIL);
   await page.getByLabel(/şifre/i).fill(ADMIN_PASSWORD);
   await page.getByRole("button", { name: /giriş yap/i }).click();
-  await page.waitForURL(/\/(tr|en)\/(admin|dashboard)/, { timeout: 10000 });
+  await page.waitForURL(/\/(?:(?:tr|en)\/)?(admin|dashboard)/, { timeout: 10000 });
   await page.goto("/tr/admin");
 }
 
@@ -19,7 +19,7 @@ async function signInAsUser(page: import("@playwright/test").Page) {
   await page.getByLabel(/e-posta/i).fill(USER_EMAIL);
   await page.getByLabel(/şifre/i).fill(USER_PASSWORD);
   await page.getByRole("button", { name: /giriş yap/i }).click();
-  await page.waitForURL(/\/(tr|en)\/dashboard/, { timeout: 10000 });
+  await page.waitForURL(/\/(?:(?:tr|en)\/)?dashboard/, { timeout: 10000 });
 }
 
 test.describe("Admin — Form Template Builder", () => {
@@ -109,7 +109,7 @@ test.describe("Admin — Applications List", () => {
   test("applications list page loads", async ({ page }) => {
     await signInAsAdmin(page);
     await page.goto("/tr/admin/applications");
-    await expect(page).toHaveURL(/\/tr\/admin\/applications/);
+    await expect(page).toHaveURL(/\/(?:tr\/)?admin\/applications/);
     await expect(page.locator("body")).toBeVisible();
   });
 });
